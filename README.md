@@ -5,10 +5,10 @@ ViewModel: BookViewModel.kt | Repository: BookRepository.kt.
 ### Screenshots
 
 #### Layar Loading
-![Layar Loading](./loading.png?raw=true)
+![Layar Loading](./screen_loading.png)
 
 #### Layar Daftar Buku
-![Layar Daftar](./daftar.png?raw=true)
+![Layar Daftar](./daftar.png)
 
 #### Layar Detail Buku
-![Layar Detail](./detail.png?raw=true)
+![Layar Detail](./detail.png)
