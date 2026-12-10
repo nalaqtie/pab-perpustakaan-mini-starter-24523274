@@ -11,6 +11,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import id.uii.pab.perpustakaanmini.model.Book
 
 /**
@@ -24,13 +25,46 @@ fun BookDetailScreen(
     book: Book?,
     onBack: () -> Unit
 ) {
-    // TODO T1: Buat Column (fillMaxSize, padding 16.dp) berisi:
-    //  - tombol kembali: TextButton(onClick = onBack) { Text("←") }
-    //  - jika book == null: Text("Buku tidak ditemukan")
-    //  - jika tidak:
-    //    - judul buku (gaya headlineSmall)
-    //    - nama penulis
-    //    - Text("Tahun terbit: ...") berisi book.year
-    //    - Text("Sinopsis") dengan gaya titleMedium, lalu book.synopsis
-    //  Semua teks harus diambil dari objek book, bukan diketik langsung.
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp)
+    ) {
+        TextButton(onClick = onBack) {
+            Text(
+                text = "←",
+                fontSize = 24.sp
+            )
+        }
+        Spacer(modifier = Modifier.height(8.dp))
+
+        if (book == null) {
+            Text("Buku tidak ditemukan")
+        } else {
+            Text(
+                text = book.title,
+                style = MaterialTheme.typography.headlineSmall
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = book.author,
+                style = MaterialTheme.typography.bodyMedium
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = "Tahun terbit: ${book.year}",
+                style = MaterialTheme.typography.bodySmall
+            )
+            Spacer(modifier = Modifier.height(16.dp))
+            Text(
+                text = "Sinopsis",
+                style = MaterialTheme.typography.titleMedium
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = book.synopsis,
+                style = MaterialTheme.typography.bodyMedium
+            )
+        }
+    }
 }

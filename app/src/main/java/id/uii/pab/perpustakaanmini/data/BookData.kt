@@ -2,13 +2,10 @@ package id.uii.pab.perpustakaanmini.data
 
 import id.uii.pab.perpustakaanmini.model.Book
 
-// TODO T1: Isi daftar ini dengan minimal 5 book buatan Anda sendiri.
-//  - Gunakan data class Book(id, title, author, year, synopsis).
-//  - id unik, dimulai dari 1.
-//  - year berisi tahun terbit, misalnya 2015.
-//  - synopsis cukup satu kalimat.
-//  Contoh format satu baris (jangan dipakai apa adanya):
-//  Book(1, "Judul Buku", "Nama Penulis", 2015, "Sinopsis singkat buku."),
 val dummyBooks: List<Book> = listOf(
-
+    Book(1, "Snow White", "James", 1980, "Putri, nenek sihir, dan apel beracun."),
+    Book(2, "Beauty and The Beast", "Mark", 1990, "Kisah wanita dengan pangeran yang dikutuk."),
+    Book(3, "Moana", "Angel", 2000, "Wanita pemberani menerjang laut."),
+    Book(4, "Sleeping Beauty", "Anne", 2001, "Putri tidur menunggu sang pangeran."),
+    Book(5, "Cinderella", "Gisel", 2005, "Kisah anak tiri yang malang.")
 )

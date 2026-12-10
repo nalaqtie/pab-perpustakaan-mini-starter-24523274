@@ -34,15 +34,48 @@ fun BookListScreen(
     isLoading: Boolean,
     onBookClick: (Int) -> Unit
 ) {
-    // TODO T1: Buat Column (fillMaxSize, padding 16.dp) berisi:
-    //  - Text("Daftar Buku") dengan gaya MaterialTheme.typography.headlineSmall
-    //  - LazyColumn yang menampilkan setiap book:
-    //      * judul buku (fontWeight = FontWeight.Bold)
-    //      * penulis di bawahnya: book.author, gaya bodySmall
-    //      * baris dapat ditekan: Modifier.clickable { onBookClick(book.id) }
-    //      * HorizontalDivider() di bawah setiap baris
-    // TODO T2: Jika isLoading bernilai true, tampilkan CircularProgressIndicator()
-    //  di tengah layar sebagai pengganti LazyColumn.
-    //  Gunakan Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center).
-}
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp)
+    ) {
+        Text(
+            text = "Daftar Buku",
+            style = MaterialTheme.typography.headlineSmall
+        )
+        Spacer(modifier = Modifier.height(16.dp))
 
+        if (isLoading) {
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator()
+            }
+        } else {
+            LazyColumn {
+                items(books) { book ->
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onBookClick(book.id) }
+                            .padding(vertical = 8.dp)
+                    ) {
+                        Text(
+                            text = book.title,
+                            style = MaterialTheme.typography.bodyLarge,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = book.author,
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        HorizontalDivider()
+                    }
+                }
+            }
+        }
+    }
+}
